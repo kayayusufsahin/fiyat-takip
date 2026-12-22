@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fiyat-takip"
+version = "0.1.0"
+description = "Ürün sayfalarındaki fiyatı takip eden komut satırı aracı"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["beautifulsoup4>=4.12", "requests>=2.31"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+fiyat-takip = "fiyat_takip.cli:main"
+
+[tool.setuptools]
+packages = ["fiyat_takip"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
